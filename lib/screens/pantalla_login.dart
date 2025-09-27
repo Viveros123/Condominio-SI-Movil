@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/servicio_autenticacion.dart';
+import './pantalla_pagos.dart';
 
 class LoginScreen extends StatefulWidget {
   final AuthService authService;
@@ -169,6 +170,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: const Icon(Icons.settings),
                     label: const Text('Configuración'),
                     onPressed: () {},
+                  ),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.payment),
+                    label: const Text('Pagos'),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              PantallaPagos(authService: widget.authService),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

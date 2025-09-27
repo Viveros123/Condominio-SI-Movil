@@ -28,8 +28,10 @@ class AuthService {
     if (resp.statusCode == 200) {
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
       final token = data['token'] as String?;
+      final idPersona = data['id'] as int?;
       if (token == null) throw AuthException('No se recibió token');
       await _storage.write(key: 'access_token', value: token);
+      await _storage.write(key: 'id_persona', value: idPersona.toString());
       return true;
     } else if (resp.statusCode == 400 || resp.statusCode == 401) {
       throw AuthException(_extractMessage(resp));
@@ -51,6 +53,17 @@ class AuthService {
     return 'Credenciales inválidas';
   }
 
+  Future<void> saveLoginData(Map<String, dynamic> data) async {
+    // Guardamos token y idPersona localmente (SharedPreferences, Hive, etc.)
+    await _storage.write(key: 'access_token', value: data['token']);
+    await _storage.write(key: 'id_persona', value: data['id'].toString());
+  }
+
+  Future<int?> getIdPersona() async {
+    final idStr = await _storage.read(key: 'id_persona');
+    return idStr != null ? int.tryParse(idStr) : null;
+  }
+
   // logout
   Future<void> logout() async {
     await _storage.delete(key: 'access_token');
@@ -70,6 +83,7 @@ class AuthService {
       uri,
       headers: {
         'Content-Type': 'application/json',
+        //'Authorization': 'Bearer $token',
         'Cookie': 'access_token=$token',
       },
     );

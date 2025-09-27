@@ -6,12 +6,10 @@ import 'screens/pantalla_login.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Inicializa AuthService con la URL de tu backend
-  final authService = AuthService(
-    baseUrl: 'http://10.0.2.2:8000', // ⚡ usa 10.0.2.2 para emulador Android
-  );
+  //inicializa AuthService con la URL de tu backend
+  final authService = AuthService(baseUrl: 'http://10.0.2.2:8000');
 
-  // Revisar si ya hay un token guardado
+  //reevisa si ya hay un token guardado
   final token = await authService.getAccessToken();
   final isLogged = token != null;
 
